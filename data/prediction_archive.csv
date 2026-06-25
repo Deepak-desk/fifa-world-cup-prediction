@@ -1,0 +1,31 @@
+Date,Home,Away,Predicted,Confidence,Actual,Tournament
+2024-06-20,Argentina,Canada,Win,85.2,Win,Copa América
+2024-06-24,Uruguay,Bolivia,Win,83.1,Win,Copa América
+2024-06-22,Brazil,Costa Rica,Win,81.4,Draw,Copa América
+2024-06-25,Colombia,Paraguay,Win,72.5,Win,Copa América
+2024-06-26,Venezuela,Ecuador,Draw,38.2,Win,Copa América
+2024-06-29,Argentina,Chile,Win,80.1,Win,Copa América
+2024-07-04,Argentina,Ecuador,Win,77.8,Win,Copa América QF
+2024-07-09,Argentina,Canada,Win,83.6,Win,Copa América SF
+2024-07-14,Argentina,Colombia,Draw,42.1,Win,Copa América Final
+2024-06-14,Germany,Scotland,Win,86.3,Win,Euro 2024
+2024-06-15,Spain,Croatia,Win,68.4,Win,Euro 2024
+2024-06-16,Italy,Albania,Win,72.1,Win,Euro 2024
+2024-06-17,Netherlands,Poland,Win,70.2,Win,Euro 2024
+2024-06-22,France,Austria,Win,74.3,Win,Euro 2024
+2024-06-25,Germany,Switzerland,Draw,38.9,Win,Euro 2024
+2024-06-30,Spain,Georgia,Win,82.1,Win,Euro 2024 R16
+2024-07-01,France,Belgium,Draw,40.2,Win,Euro 2024 R16
+2024-07-02,Portugal,Slovenia,Win,73.8,Draw,Euro 2024 R16
+2024-07-06,Spain,Germany,Draw,37.5,Win,Euro 2024 QF
+2024-07-10,Spain,France,Draw,39.1,Win,Euro 2024 SF
+2024-07-14,Spain,England,Draw,41.2,Win,Euro 2024 Final
+2024-09-07,France,Italy,Draw,38.4,Draw,Nations League
+2024-09-08,Netherlands,Germany,Draw,36.2,Win,Nations League
+2024-09-10,England,Finland,Win,75.4,Win,Nations League
+2024-10-10,Spain,Serbia,Win,71.8,Win,Nations League
+2024-10-12,Germany,Netherlands,Draw,37.1,Win,Nations League
+2025-03-22,Brazil,Colombia,Win,68.2,Loss,WC Qualification
+2025-03-25,Argentina,Uruguay,Win,65.3,Draw,WC Qualification
+2025-03-27,Morocco,Gabon,Win,79.2,Win,AFCON Qualification
+2025-03-29,Japan,Bahrain,Win,83.1,Win,AFC Qualification

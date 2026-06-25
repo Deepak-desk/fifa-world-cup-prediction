@@ -9,7 +9,7 @@ st.markdown("Three models were trained and evaluated on the same time-based spli
 @st.cache_data
 def load_metrics():
     try:
-        with open('model_metrics.json') as f:
+        with open('models/model_metrics.json') as f:
             return json.load(f)
     except Exception:
         return None

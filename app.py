@@ -1,26 +1,14 @@
+"""
+app.py — Main Entry Point for FIFA WC 2026 Prediction Platform.
+Handles navigation routing and global theme injection.
+"""
 import streamlit as st
 import pandas as pd
-import plotly.graph_objects as go
 import json
 
-# ── Use the new st.navigation API (Streamlit 1.28+) ──────────────────────────
-pages = [
-    st.Page("pages/01_Trophy_Race.py",             title="Trophy Race",           icon="🏁"),
-    st.Page("pages/02_Tournament_Bracket.py",      title="Tournament Bracket",    icon="🏆"),
-    st.Page("pages/04_World_Map.py",               title="World Map",             icon="🌍"),
-    st.Page("pages/05_Football_Pitch.py",          title="Football Pitch",        icon="⚽"),
-    st.Page("pages/06_Elo_Evolution.py",           title="Elo Evolution",         icon="📈"),
-    st.Page("pages/07_Simulation_Distribution.py", title="Simulation Dist.",      icon="📊"),
-    st.Page("pages/08_Team_Comparison.py",         title="Team Comparison",       icon="⚖️"),
-    st.Page("pages/09_Match_Prediction.py",        title="Match Simulator",       icon="🔴"),
-    st.Page("pages/10_Model_Performance.py",       title="Model Performance",     icon="📋"),
-    st.Page("pages/11_Model_Comparison.py",        title="Model Comparison",      icon="🤖"),
-    st.Page("pages/12_Explainability.py",          title="Explainability",        icon="🧠"),
-    st.Page("pages/13_Team_Profile.py",            title="Team Profile",          icon="🪪"),
-]
-pg = st.navigation(pages, position="sidebar")
+from theme import inject_theme, COLORS
 
-# ── Page config (must be before any other st call) ───────────────────────────
+# ── Page configuration ─────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="FIFA World Cup 2026 Analytics",
     page_icon="🏆",
@@ -28,35 +16,65 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── Sidebar branding ─────────────────────────────────────────────────────────
-st.sidebar.markdown("""
+# Inject Global CSS Theme
+inject_theme()
+
+# ── Navigation Grouping (Phase 7) ──────────────────────────────────────────────
+pages = {
+    "HOME": [
+        st.Page("pages/01_Dashboard.py", title="Executive Dashboard", icon="📊", default=True)
+    ],
+    "PREDICTIONS": [
+        st.Page("pages/02_Match_Predictor.py",      title="Match Predictor",      icon="⚽"),
+        st.Page("pages/05_Tournament_Simulator.py", title="Tournament Simulator", icon="🎲"),
+        st.Page("pages/06_Tournament_Bracket.py",   title="Tournament Bracket",   icon="🏆"),
+    ],
+    "ANALYTICS": [
+        st.Page("pages/07_Model_Performance.py",    title="Model Performance",    icon="📈"),
+        st.Page("pages/08_SHAP_Explainability.py",  title="SHAP Explainability",  icon="🧠"),
+        st.Page("pages/09_Prediction_Archive.py",   title="Prediction Archive",   icon="📚"),
+    ],
+    "TEAMS": [
+        st.Page("pages/03_Team_Comparison.py",      title="Team Comparison",      icon="⚖️"),
+        st.Page("pages/04_Team_Profiles.py",        title="Team Profiles",        icon="🪪"),
+    ],
+    "SYSTEM": [
+        st.Page("pages/10_Settings_About.py",       title="Settings & About",     icon="⚙️"),
+    ]
+}
+
+pg = st.navigation(pages, position="sidebar")
+
+# ── Sidebar branding ───────────────────────────────────────────────────────────
+st.sidebar.markdown(f"""
 <div style="text-align:center; padding: 10px 0 20px 0;">
     <span style="font-size:36px;">🏆</span><br>
-    <span style="font-size:15px; font-weight:900; color:#FFD700; letter-spacing:1px;">FIFA WC 2026</span><br>
-    <span style="font-size:11px; color:#666;">Analytics Platform</span>
+    <span style="font-size:15px; font-weight:900; color:{COLORS['champion']}; letter-spacing:1px;">FIFA WC 2026</span><br>
+    <span style="font-size:11px; color:{COLORS['text_secondary']};">Analytics Platform</span>
 </div>
-<hr style="border-color:#333; margin-bottom:10px;">
+<hr style="border-color:{COLORS['border']}; margin-bottom:10px;">
 """, unsafe_allow_html=True)
 
-# ── Load data for sidebar quick stats ────────────────────────────────────────
+# ── Sidebar Mini-Metrics ───────────────────────────────────────────────────────
 @st.cache_data
 def load_sidebar_data():
     try:
-        prob_df = pd.read_csv('champion_probabilities.csv')
-        return prob_df
+        prob_df = pd.read_csv("data/champion_probabilities.csv")
+        return prob_df.sort_values("Probability (%)", ascending=False).reset_index(drop=True)
     except Exception:
         return pd.DataFrame()
 
 prob_df = load_sidebar_data()
+
 if not prob_df.empty:
     top = prob_df.iloc[0]
     st.sidebar.markdown(f"""
-    <div style="background:#1e2130; border-radius:8px; padding:12px; margin-bottom:16px; border-left:3px solid #FFD700;">
-        <div style="font-size:10px; color:#888; text-transform:uppercase;">Predicted Champion</div>
-        <div style="font-size:18px; font-weight:900; color:#FFD700;">{top['Team']}</div>
-        <div style="font-size:12px; color:#aaa;">{top['Probability (%)']:.1f}% probability</div>
+    <div style="background:{COLORS['bg_surface']}; border-radius:8px; padding:12px; margin-bottom:16px; border-left:3px solid {COLORS['champion']};">
+        <div style="font-size:10px; color:{COLORS['text_secondary']}; text-transform:uppercase;">Model Favourite</div>
+        <div style="font-size:16px; font-weight:800; color:{COLORS['champion']};">{top['Team']}</div>
+        <div style="font-size:11px; color:{COLORS['text_secondary']};">{top['Probability (%)']:.1f}% Win Probability</div>
     </div>
     """, unsafe_allow_html=True)
 
-# ── Run the selected page ─────────────────────────────────────────────────────
+# Run the selected page
 pg.run()
